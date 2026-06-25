@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="color-scheme" content="light dark">
+  <meta name="darkreader-lock">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      color-scheme:only light;
+      --bg:#F4F2FA; --card:#ffffff; --card-border:#ECE9F4; --card-border-hover:#E4DFF0;
+      --ink:#17151F; --ink-2:#4A465F; --ink-3:#56516B; --ink-summary:#5C5872; --ink-muted:#6E6A82; --ink-faint:#8A8699; --eyebrow:#514C66;
+      --chip-bg:rgba(23,21,31,.05); --chip-track:rgba(23,21,31,.06);
+      --divider:#E7E3F1; --hairline:#F1EEF8; --chev-bg:#F4F2FA; --chev-arrow:#A29CB8; --benefit-ink:#3C3753; --toolbtn-border:#E2DEEE;
+      --tab-on-bg:#ffffff; --tab-shadow:rgba(23,21,31,.16);
+      --card-shadow:rgba(23,21,31,.04); --card-shadow-hover:rgba(23,21,31,.10);
+      --soft-auth:rgba(255,0,100,.10); --soft-params:rgba(179,0,158,.10); --soft-ops:rgba(88,0,226,.10);
+      --glow1:rgba(88,0,226,.13); --glow2:rgba(255,0,100,.11); --cube-glow:rgba(179,0,158,.32);
+    }
+    [data-theme="dark"]{
+      color-scheme:dark;
+      --bg:#121019; --card:#1C1926; --card-border:#2C2838; --card-border-hover:#3A3550;
+      --ink:#F4F2F8; --ink-2:#C7C2D4; --ink-3:#B3AEC2; --ink-summary:#ABA5BD; --ink-muted:#948EA6; --ink-faint:#726C86; --eyebrow:#B3AEC2;
+      --chip-bg:rgba(255,255,255,.07); --chip-track:rgba(255,255,255,.07);
+      --divider:#2A2539; --hairline:#29243A; --chev-bg:#272232; --chev-arrow:#8A84A0; --benefit-ink:#D6D1E2; --toolbtn-border:#322C44;
+      --tab-on-bg:#322C44; --tab-shadow:rgba(0,0,0,.45);
+      --card-shadow:rgba(0,0,0,.3); --card-shadow-hover:rgba(0,0,0,.5);
+      --soft-auth:rgba(255,0,100,.18); --soft-params:rgba(199,0,178,.20); --soft-ops:rgba(120,70,255,.22);
+      --glow1:rgba(88,0,226,.22); --glow2:rgba(255,0,100,.16); --cube-glow:rgba(179,0,158,.42);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{background:var(--bg)}
+    img{max-width:100%}
+    ::selection{background:rgba(255,0,100,.16)}
+    @keyframes ifaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+    @keyframes ifaGlow{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.07);opacity:1}}
+    @keyframes ifaGrad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    @media print{[data-reveal]{opacity:1!important;transform:none!important}}
+    @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}[data-reveal]{opacity:1!important;transform:none!important}}
+  </style>
+</helmet>
+<div data-theme="{{ themeAttr }}" style="font-family:'Figtree',system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;overflow-x:hidden;position:relative">
+  <div style="position:absolute;inset:0;background:var(--bg);pointer-events:none"></div>
+  <div data-progress style="position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#FF0064,#B3009E,#5800E2);z-index:60;pointer-events:none"></div>
+  <div style="position:absolute;top:0;left:0;right:0;height:580px;background:radial-gradient(1100px 480px at 80% -10%, var(--glow1), transparent 60%),radial-gradient(900px 440px at 8% 2%, var(--glow2), transparent 58%);pointer-events:none"></div>
+
+  <div style="position:relative;max-width:1120px;margin:0 auto;padding:30px 28px 64px">
+
+    <header style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:58px;flex-wrap:wrap">
+      <img src="assets/traser-horizontal.png" alt="TRASER — From Aptean" style="height:34px;width:auto;display:block">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span style="font-size:12px;font-weight:600;color:var(--ink-muted);background:var(--chip-bg);padding:6px 13px;border-radius:999px;letter-spacing:.03em">{{ ui.period }}</span>
+        <button onClick="{{ toggleTheme }}" title="{{ themeTitle }}" aria-label="{{ themeTitle }}" style="width:38px;height:34px;border:none;cursor:pointer;background:var(--chip-bg);border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;color:var(--ink-2);transition:background .2s ease" style-hover="background:var(--chip-track)">{{ themeIcon }}</button>
+        <div style="display:inline-flex;padding:3px;background:var(--chip-track);border-radius:999px;gap:2px">
+          <button onClick="{{ setDE }}" style="{{ deBtnStyle }}">DE</button>
+          <button onClick="{{ setEN }}" style="{{ enBtnStyle }}">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <section style="display:flex;flex-wrap:wrap;gap:32px;align-items:center;margin-bottom:60px">
+      <div style="flex:1 1 430px;min-width:300px">
+        <div style="display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--card-border);box-shadow:0 1px 2px var(--card-shadow)">
+          <span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(120deg,#FF0064,#5800E2)"></span>
+          <span style="font-size:11.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--eyebrow)">{{ ui.eyebrow }}</span>
+        </div>
+        <h1 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,5.4vw,60px);line-height:1.04;letter-spacing:-.022em;margin:20px 0 0;font-weight:700;color:var(--ink);text-wrap:balance">{{ ui.headPre }}<span style="background:linear-gradient(120deg,#FF0064 0%,#B3009E 52%,#5800E2 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;background-size:220% auto;animation:ifaGrad 8s ease-in-out infinite">{{ ui.headKey }}</span></h1>
+        <p style="margin:20px 0 0;color:var(--ink-3);font-size:clamp(16px,1.6vw,18.5px);line-height:1.6;max-width:32em;font-weight:400;text-wrap:pretty">{{ ui.subhead }}</p>
+        <sc-if value="{{ showStats }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-wrap:wrap;gap:34px;margin-top:30px">
+            <sc-for list="{{ stats }}" as="s" hint-placeholder-count="3">
+              <div style="display:flex;flex-direction:column">
+                <div data-count="{{ s.n }}" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:32px;line-height:1;background:linear-gradient(120deg,#FF0064 0%,#B3009E 52%,#5800E2 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent">{{ s.n }}</div>
+                <div style="font-size:13px;color:var(--ink-muted);margin-top:5px;font-weight:500">{{ s.label }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+      <div onMouseMove="{{ onHeroMove }}" onMouseLeave="{{ onHeroLeave }}" style="position:relative;flex:0 1 320px;display:flex;align-items:center;justify-content:center;min-height:300px;perspective:900px">
+        <div data-glow style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:transform .3s ease">
+          <div style="width:360px;height:360px;border-radius:50%;background:radial-gradient(circle, var(--cube-glow), rgba(88,0,226,.10) 55%, transparent 72%);filter:blur(6px);animation:ifaGlow 8s ease-in-out infinite"></div>
+        </div>
+        <div data-tilt style="position:relative;width:100%;display:flex;align-items:center;justify-content:center;transition:transform .2s ease;will-change:transform">
+          <img src="assets/traser-cube.png" alt="TRASER" style="display:block;width:300px;max-width:86%;height:auto;animation:ifaFloat 7s ease-in-out infinite;filter:drop-shadow(0 26px 46px rgba(88,0,226,.30))">
+        </div>
+      </div>
+    </section>
+
+    <section data-reveal style="display:flex;gap:17px;align-items:flex-start;background:var(--card);border:1px solid var(--card-border);border-radius:20px;padding:24px 26px;box-shadow:0 1px 2px var(--card-shadow);margin-bottom:56px">
+      <div style="flex:0 0 auto;width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#FF0064 0%,#B3009E 52%,#5800E2 100%);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;letter-spacing:.01em;box-shadow:0 8px 22px rgba(179,0,158,.30)">BPI</div>
+      <div style="min-width:0">
+        <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">
+          <span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:var(--ink)">{{ greetName }}</span>
+          <span style="font-size:13.5px;color:var(--ink-faint);font-weight:400">· {{ greetSub }}</span>
+        </div>
+        <p style="margin:8px 0 0;color:var(--ink-2);font-size:15.5px;line-height:1.65;max-width:64ch;text-wrap:pretty">{{ intro }}</p>
+      </div>
+    </section>
+
+    <div data-reveal style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 24px">
+      <div style="display:inline-flex;align-items:center;gap:9px">
+        <span style="width:7px;height:7px;border-radius:50%;background:linear-gradient(120deg,#FF0064,#5800E2)"></span>
+        <span style="font-size:11.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--eyebrow)">{{ ui.featuresLabel }}</span>
+      </div>
+      <button onClick="{{ toggleAll }}" style="border:1px solid var(--toolbtn-border);background:var(--card);border-radius:999px;padding:8px 16px;font-family:'Figtree',sans-serif;font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:border-color .2s ease,color .2s ease" style-hover="border-color:var(--card-border-hover);color:var(--ink)">{{ toggleAllLabel }}</button>
+    </div>
+
+    <sc-for list="{{ cats }}" as="cat" hint-placeholder-count="3">
+      <section style="margin-bottom:42px">
+        <div data-reveal style="display:flex;align-items:center;gap:16px;margin-bottom:8px">
+          <div style="{{ cat.emojiStyle }}">{{ cat.emoji }}</div>
+          <div style="min-width:0;flex:1">
+            <div style="{{ cat.kickerStyle }}">{{ cat.kicker }}</div>
+            <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(20px,2.4vw,26px);margin:3px 0 0;letter-spacing:-.012em;line-height:1.15;color:var(--ink)">{{ cat.title }}</h2>
+          </div>
+          <span style="{{ cat.countStyle }}">{{ cat.count }}</span>
+        </div>
+        <p data-reveal style="margin:0 0 20px;color:var(--ink-muted);font-size:15px;line-height:1.55;max-width:62ch">{{ cat.desc }}</p>
+        <div style="{{ cat.gridStyle }}">
+          <sc-for list="{{ cat.features }}" as="f" hint-placeholder-count="2">
+            <article data-reveal style="position:relative;background:var(--card);border:1px solid var(--card-border);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px var(--card-shadow);transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease" style-hover="transform:translateY(-3px);box-shadow:0 18px 40px var(--card-shadow-hover);border-color:var(--card-border-hover)">
+              <div style="{{ f.accentBarStyle }}"></div>
+              <button onClick="{{ f.onToggle }}" style="width:100%;text-align:left;background:transparent;border:none;cursor:pointer;display:flex;align-items:flex-start;gap:14px;padding:18px 18px;font-family:inherit">
+                <div style="{{ f.markerStyle }}">{{ f.num }}</div>
+                <div style="flex:1;min-width:0">
+                  <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap">
+                    <span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;color:var(--ink);line-height:1.3">{{ f.title }}</span>
+                    <span style="{{ f.badgeStyle }}">{{ f.badge }}</span>
+                  </div>
+                  <p style="margin:7px 0 0;color:var(--ink-summary);font-size:14px;line-height:1.5;text-wrap:pretty">{{ f.summary }}</p>
+                </div>
+                <div style="width:30px;height:30px;border-radius:50%;background:var(--chev-bg);display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:2px">
+                  <span style="{{ f.chevStyle }}"></span>
+                </div>
+              </button>
+              <div style="{{ f.wrapStyle }}">
+                <div style="overflow:hidden">
+                  <div style="padding:16px 18px 20px;border-top:1px solid var(--hairline)">
+                    <p style="margin:0 0 13px;color:var(--ink-2);font-size:14.5px;line-height:1.62;text-wrap:pretty">{{ f.detail }}</p>
+                    <div style="{{ f.benefitStyle }}"><span style="{{ f.benefitMarkStyle }}">✓</span><span>{{ f.benefit }}</span></div>
+                    <div style="display:flex;flex-wrap:wrap;gap:7px">
+                      <sc-for list="{{ f.tags }}" as="tag" hint-placeholder-count="3">
+                        <span style="{{ f.tagStyle }}">{{ tag }}</span>
+                      </sc-for>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+      </section>
+    </sc-for>
+
+    <footer data-reveal style="margin-top:64px;padding-top:30px;border-top:1px solid var(--divider)">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px">
+        <img src="assets/traser-horizontal.png" alt="TRASER — From Aptean" style="height:28px;width:auto;display:block">
+        <div style="font-size:12.5px;color:var(--ink-faint);font-weight:500">{{ footerMeta }}</div>
+      </div>
+      <p style="margin:16px 0 0;color:var(--ink-3);font-size:14.5px;max-width:62ch;line-height:1.6;text-wrap:pretty">{{ footerNote }}</p>
+    </footer>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;defaultLang&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;de&quot;, &quot;en&quot;], &quot;default&quot;: &quot;de&quot;, &quot;tsType&quot;: &quot;'de' | 'en'&quot; },
+  &quot;defaultTheme&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;light&quot;, &quot;dark&quot;], &quot;default&quot;: &quot;light&quot;, &quot;tsType&quot;: &quot;'light' | 'dark'&quot; },
+  &quot;showStats&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot; },
+  &quot;expandAll&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot; }
+}">
+class Component extends DCLogic {
+  state = { lang: 'de', theme: 'light', open: {} };
+
+  DATA = {
+    greetName: 'Team BPI',
+    greetSub: { de: 'an die TRASER Community', en: 'to the TRASER Community' },
+    intro: {
+      de: 'Moin @TRASER Community! Hier kommt ein Update vom Team BPI zu den Neuerungen in der Interface App aus den letzten sechs Monaten. Viel Spaß beim Durchstöbern.',
+      en: 'Hi @TRASER Community! Here\u2019s an update from Team BPI on what\u2019s new in the Interface App over the past six months. Enjoy exploring.'
+    },
+    ui: {
+      period: { de: 'Letzte 6 Monate', en: 'Last 6 months' },
+      eyebrow: { de: 'Produkt-Update · Team BPI', en: 'Product update · Team BPI' },
+      headPre: { de: 'Neuerungen in der ', en: 'What\u2019s new in the ' },
+      headKey: 'Interface App',
+      subhead: {
+        de: 'Alle neuen Funktionen, die wir in den vergangenen sechs Monaten ausgeliefert haben \u2013 kompakt zusammengefasst.',
+        en: 'Every new feature we shipped over the past six months \u2014 summed up in one place.'
+      },
+      featuresLabel: { de: 'Alle Neuerungen im Überblick', en: 'All the updates at a glance' }
+    },
+    stats: [
+      { n: '7', label: { de: 'neue Funktionen', en: 'new features' } },
+      { n: '3', label: { de: 'Bereiche', en: 'areas' } },
+      { n: '6', label: { de: 'Monate', en: 'months' } }
+    ],
+    footer: {
+      note: {
+        de: 'Danke fürs Lesen! Fragen oder Feedback? Meldet euch jederzeit beim Team BPI.',
+        en: 'Thanks for reading! Questions or feedback? Reach out to Team BPI anytime.'
+      }
+    },
+    categories: [ {
+      id: 'auth', emoji: '🔐', accent: '#FF0064', soft: 'rgba(255,0,100,.10)',
+      title: { de: 'Authentifizierung', en: 'Authentication' },
+      desc: { de: 'Sichere Anmeldung an Schnittstellen \u2013 flexibler denn je.', en: 'Secure sign-in for interfaces \u2014 more flexible than ever.' },
+      features: [
+        {
+          id: 'jwt',
+          title: { de: 'Neue Authentifizierung: JSON Web Token (JWT)', en: 'New authentication: JSON Web Token (JWT)' },
+          summary: { de: 'JWT lässt sich jetzt pro Schnittstelle als eigene Anmeldeart einrichten \u2013 inkl. automatischer Token-Verwaltung.', en: 'JWT is now available as its own sign-in method, configurable per interface \u2014 including automatic token handling.' },
+          detail: { de: 'Signiert wird wahlweise per gemeinsamem Schlüssel (HS256) oder privatem RSA-Schlüssel (RS256). Tokens werden automatisch erzeugt, zwischengespeichert und erneuert. Auch Anbieter mit einmaliger Nutzerfreigabe wie DocuSign werden unterstützt.', en: 'Signing works either with a shared secret (HS256) or a private RSA key (RS256). Tokens are generated, cached and refreshed automatically. Providers requiring one-time user consent, such as DocuSign, are supported too.' },
+          benefit: { de: 'Sichere, moderne Anmeldung \u2013 ganz ohne manuelles Token-Handling.', en: 'Secure, modern sign-in \u2014 with zero manual token handling.' },
+          tags: ['HS256', 'RS256', 'Auto-Token', 'DocuSign']
+        },
+        {
+          id: 'apikey',
+          title: { de: 'Neue Authentifizierung: API Key', en: 'New authentication: API Key' },
+          summary: { de: 'Eine Schnittstelle kann sich jetzt alternativ per API Key authentifizieren.', en: 'An interface can now alternatively authenticate via API key.' },
+          detail: { de: 'Der API Key wird gegen ein JWT eingetauscht, das automatisch abgerufen, zwischengespeichert und bei Bedarf erneuert wird \u2013 ganz ohne manuelles Token-Management.', en: 'The API key is exchanged for a JWT that is fetched, cached and renewed automatically when needed \u2014 without any manual token management.' },
+          benefit: { de: 'Einfachste Einrichtung: Schlüssel hinterlegen, der Rest läuft automatisch.', en: 'Simplest possible setup: store a key, the rest runs automatically.' },
+          tags: [{ de: 'API Key → JWT', en: 'API Key → JWT' }, 'Auto-Refresh', 'Caching']
+        },
+        {
+          id: 'oauth',
+          title: { de: 'OAuth2: Client-Zugangsdaten im Request-Body', en: 'OAuth2: client credentials in the request body' },
+          summary: { de: 'Neue Option, client_id und client_secret zusätzlich im Body zu senden.', en: 'New option to additionally send client_id and client_secret in the body.' },
+          detail: { de: 'Gedacht für Endpoints, die genau das erfordern. Der Standard bleibt der Basic-Auth-Header \u2013 bestehende Schnittstellen bleiben unverändert.', en: 'Built for endpoints that specifically require it. The Basic auth header remains the default \u2014 existing interfaces stay unchanged.' },
+          benefit: { de: 'Mehr Kompatibilität mit anbieterspezifischen Endpoints.', en: 'Greater compatibility with provider-specific endpoints.' },
+          tags: ['client_id', 'client_secret', { de: 'Abwärtskompatibel', en: 'Backwards-compatible' }]
+        }
+      ]
+    }, {
+      id: 'params', emoji: '⚙️', accent: '#B3009E', soft: 'rgba(179,0,158,.10)',
+      title: { de: 'Schnittstellen-Parameter & Bedienung', en: 'Interface parameters & usability' },
+      desc: { de: 'Zuverlässiger arbeiten und Schnittstellen leichter bedienen.', en: 'Work more reliably and operate interfaces with greater ease.' },
+      features: [
+        {
+          id: 'typed',
+          title: { de: 'Typsichere Parameterwerte', en: 'Type-safe parameter values' },
+          summary: { de: 'Parameterwerte werden jetzt datentypgerecht gespeichert und ausgelesen.', en: 'Parameter values are now stored and read in a type-correct way.' },
+          detail: { de: 'Dadurch verarbeiten Schnittstellen die Werte zuverlässig \u2013 unabhängig von den Sprach- und Regionseinstellungen der Benutzer.', en: 'As a result, interfaces process values reliably \u2014 regardless of each user\u2019s language and region settings.' },
+          benefit: { de: 'Keine Zahlen- oder Datumsfehler mehr durch Regionseinstellungen.', en: 'No more number or date errors caused by regional settings.' },
+          tags: [{ de: 'Typsicher', en: 'Type-safe' }, { de: 'Regionsunabhängig', en: 'Region-independent' }]
+        },
+        {
+          id: 'instructions',
+          title: { de: 'Mehrsprachige Anweisungstexte + neue Instructions-FactBox', en: 'Multilingual instructions + new Instructions FactBox' },
+          summary: { de: 'Anweisungen erscheinen jetzt in einer eigenen FactBox direkt auf der Schnittstellenkarte.', en: 'Instructions now appear in their own FactBox, right on the interface card.' },
+          detail: { de: 'Die Texte lassen sich je Schnittstelle in der Sprache des Benutzers bereitstellen \u2013 Hilfe genau dort, wo sie gebraucht wird.', en: 'The texts can be provided per interface in the user\u2019s own language \u2014 help exactly where it\u2019s needed.' },
+          benefit: { de: 'Hilfe in der eigenen Sprache, direkt auf der Karte.', en: 'Help in your own language, right on the card.' },
+          tags: ['FactBox', { de: 'Mehrsprachig', en: 'Multilingual' }, { de: 'Pro Schnittstelle', en: 'Per interface' }]
+        },
+        {
+          id: 'restore',
+          title: { de: 'Erweiterte Restore-Funktion', en: 'Extended restore function' },
+          summary: { de: 'Beim Wiederherstellen wird jetzt auch der allgemeine Schnittstellenteil berücksichtigt.', en: 'Restoring now also covers the general interface section.' },
+          detail: { de: 'Der allgemeine Teil wird wiederhergestellt und neu initialisiert \u2013 nicht mehr nur Authentifizierung, Parameter und Setups.', en: 'The general part is restored and re-initialised \u2014 no longer just authentication, parameters and setups.' },
+          benefit: { de: 'Vollständigere Wiederherstellung \u2013 spürbar weniger Nacharbeit.', en: 'A more complete restore \u2014 noticeably less manual rework.' },
+          tags: [{ de: 'Allg. Schnittstellenteil', en: 'General part' }, 'Re-Init', 'Setups']
+        }
+      ]
+    }, {
+      id: 'ops', emoji: '🚦', accent: '#5800E2', soft: 'rgba(88,0,226,.10)',
+      title: { de: 'Betrieb & Ausführungsmodus', en: 'Operation & running mode' },
+      desc: { de: 'Den richtigen Modus fahren \u2013 ohne mühsam gepflegte Werte zu verlieren.', en: 'Run the right mode \u2014 without losing carefully maintained values.' },
+      features: [
+        {
+          id: 'runmode',
+          title: { de: 'Überarbeitetes Handling der Ausführungsmodi (Running Mode)', en: 'Reworked handling of running modes (Running Mode)' },
+          summary: { de: 'Beim Moduswechsel werden modusabhängige Felder automatisch auf ihre Standardwerte zurückgesetzt.', en: 'When switching modes, mode-specific fields are automatically reset to their defaults.' },
+          detail: { de: 'Individuell gepflegte Werte bleiben dabei erhalten \u2013 kein versehentliches Überschreiben mehr beim Wechsel des Ausführungsmodus.', en: 'Individually maintained values are preserved in the process \u2014 no more accidental overwriting when changing the running mode.' },
+          benefit: { de: 'Sauberer Moduswechsel ohne Verlust gepflegter Werte.', en: 'Clean mode switching without losing maintained values.' },
+          tags: ['Running Mode', 'Auto-Reset', { de: 'Werte bleiben erhalten', en: 'Values preserved' }]
+        }
+      ]
+    }, ]
+  };
+
+  componentDidMount() {
+    const lang = this.props.defaultLang === 'en' ? 'en' : 'de';
+    const theme = this.props.defaultTheme === 'dark' ? 'dark' : 'light';
+    const open = {};
+    if (this.props.expandAll) this.allIds().forEach(id => { open[id] = true; });
+    this.applyTheme(theme);
+    this.setState({ lang, theme, open });
+    setTimeout(() => this.initMotion(), 30);
+  }
+
+  componentDidUpdate() { if (this._io && !this._reduce) this.armReveals(); }
+  componentWillUnmount() {
+    if (this._onScroll) { window.removeEventListener('scroll', this._onScroll); window.removeEventListener('resize', this._onScroll); }
+    if (this._io) this._io.disconnect();
+  }
+
+  initMotion() {
+    this._reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this._bar = document.querySelector('[data-progress]');
+    this._onScroll = () => {
+      const doc = document.documentElement;
+      const max = (doc.scrollHeight - window.innerHeight) || 1;
+      const p = Math.min(1, Math.max(0, (window.scrollY || window.pageYOffset || 0) / max));
+      if (this._bar) this._bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    window.addEventListener('resize', this._onScroll, { passive: true });
+    this._onScroll();
+    this.countUp();
+    if (this._reduce || !('IntersectionObserver' in window)) return;
+    this._revealed = new Set();
+    this._io = new IntersectionObserver((entries) => {
+      const vis = entries.filter(e => e.isIntersecting);
+      vis.forEach((e, k) => {
+        const el = e.target;
+        el.style.transitionDelay = (k * 70) + 'ms';
+        el.style.transform = 'none';
+        this._revealed.add(el);
+        this._io.unobserve(el);
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+    this.armReveals();
+  }
+  armReveals() {
+    const vh = window.innerHeight || 800;
+    const self = this;
+    document.querySelectorAll('[data-reveal]').forEach(function (el) {
+      if (self._revealed && self._revealed.has(el)) { el.style.transform = 'none'; return; }
+      if (el.getBoundingClientRect().top > vh * 0.82) {
+        el.style.transform = 'translateY(30px) scale(.985)';
+        el.style.transition = 'transform .75s cubic-bezier(.2,.7,.2,1)';
+        el.style.willChange = 'transform';
+        self._io.observe(el);
+      }
+    });
+  }
+  countUp() {
+    const self = this;
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      const target = parseInt(el.getAttribute('data-count'), 10);
+      if (isNaN(target)) return;
+      if (self._reduce) { el.textContent = String(target); return; }
+      const dur = 750, t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+      const clock = () => ((window.performance && performance.now) ? performance.now() : Date.now());
+      const step = () => {
+        const t = Math.min(1, (clock() - t0) / dur);
+        el.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) requestAnimationFrame(step); else el.textContent = String(target);
+      };
+      requestAnimationFrame(step);
+      setTimeout(() => { el.textContent = String(target); }, dur + 300);
+    });
+  }
+
+  applyTheme(t) {
+    try {
+      const el = document.documentElement;
+      if (t === 'dark') el.setAttribute('data-theme', 'dark');
+      else el.removeAttribute('data-theme');
+    } catch (e) {}
+  }
+  setTheme(t) { this.applyTheme(t); this.setState({ theme: t }); }
+  toggleTheme() { this.setTheme(this.state.theme === 'dark' ? 'light' : 'dark'); }
+
+  onHeroMove(e) {
+    const wrap = e.currentTarget;
+    const r = wrap.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    const tilt = wrap.querySelector('[data-tilt]');
+    const glow = wrap.querySelector('[data-glow]');
+    if (tilt) tilt.style.transform = 'rotateY(' + (x * 16).toFixed(2) + 'deg) rotateX(' + (-y * 16).toFixed(2) + 'deg) translate3d(' + (x * 14).toFixed(1) + 'px,' + (y * 14).toFixed(1) + 'px,0) scale(1.05)';
+    if (glow) glow.style.transform = 'translate3d(' + (-x * 24).toFixed(1) + 'px,' + (-y * 24).toFixed(1) + 'px,0)';
+  }
+  onHeroLeave(e) {
+    const wrap = e.currentTarget;
+    const tilt = wrap.querySelector('[data-tilt]');
+    const glow = wrap.querySelector('[data-glow]');
+    if (tilt) tilt.style.transform = 'rotateY(0deg) rotateX(0deg) translate3d(0,0,0)';
+    if (glow) glow.style.transform = 'translate3d(0,0,0)';
+  }
+
+  allIds() {
+    const a = [];
+    this.DATA.categories.forEach(c => c.features.forEach(f => a.push(f.id)));
+    return a;
+  }
+  toggleCard(id) { this.setState(s => ({ open: { ...s.open, [id]: !s.open[id] } })); }
+  toggleAll() {
+    const ids = this.allIds();
+    const allOpen = ids.length > 0 && ids.every(id => this.state.open[id]);
+    const open = {};
+    if (!allOpen) ids.forEach(id => { open[id] = true; });
+    this.setState({ open });
+  }
+
+  renderVals() {
+    const lang = this.state.lang;
+    const isDark = this.state.theme === 'dark';
+    const tr = v => v == null ? '' : (typeof v === 'string' ? v : (v[lang] != null ? v[lang] : v.de));
+    const GRAD = 'linear-gradient(120deg,#FF0064 0%,#B3009E 52%,#5800E2 100%)';
+    const D = this.DATA;
+
+    const tabBase = { border: 'none', cursor: 'pointer', fontFamily: "'Figtree',sans-serif", fontSize: '13px', fontWeight: 600, padding: '7px 15px', borderRadius: '999px', letterSpacing: '.05em', transition: 'all .2s ease' };
+    const tabOn = Object.assign({}, tabBase, { background: 'var(--tab-on-bg)', color: 'var(--ink)', boxShadow: '0 2px 6px var(--tab-shadow)' });
+    const tabOff = Object.assign({}, tabBase, { background: 'transparent', color: 'var(--ink-muted)' });
+
+    const ids = this.allIds();
+    const allOpen = ids.length > 0 && ids.every(id => this.state.open[id]);
+
+    const cats = D.categories.map((c, ci) => {
+      const ac = c.accent, soft = 'var(--soft-' + c.id + ')';
+      return {
+        emoji: c.emoji,
+        title: tr(c.title),
+        desc: tr(c.desc),
+        kicker: (lang === 'de' ? 'Bereich ' : 'Area ') + String(ci + 1).padStart(2, '0'),
+        count: c.features.length + ' ' + (lang === 'de' ? (c.features.length === 1 ? 'Neuerung' : 'Neuerungen') : (c.features.length === 1 ? 'update' : 'updates')),
+        kickerStyle: { fontFamily: "'Figtree',sans-serif", fontSize: '12px', fontWeight: 700, letterSpacing: '.16em', textTransform: 'uppercase', color: ac },
+        emojiStyle: { flex: '0 0 auto', width: '54px', height: '54px', borderRadius: '16px', background: soft, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '25px', boxShadow: 'inset 0 0 0 1px ' + ac + '24' },
+        countStyle: { fontFamily: "'Figtree',sans-serif", fontSize: '12px', fontWeight: 600, color: ac, background: soft, padding: '6px 12px', borderRadius: '999px', whiteSpace: 'nowrap' },
+        gridStyle: { display: 'grid', gap: '16px', alignItems: 'start', gridTemplateColumns: c.features.length === 1 ? '1fr' : 'repeat(auto-fit,minmax(330px,1fr))' },
+        features: c.features.map((f, fi) => {
+          const open = !!this.state.open[f.id];
+          return {
+            title: tr(f.title), summary: tr(f.summary), detail: tr(f.detail), benefit: tr(f.benefit),
+            num: String(fi + 1).padStart(2, '0'),
+            badge: lang === 'de' ? 'NEU' : 'NEW',
+            tags: (f.tags || []).map(tr),
+            onToggle: () => this.toggleCard(f.id),
+            accentBarStyle: { position: 'absolute', top: 0, left: 0, right: 0, height: '3px', background: GRAD, opacity: open ? 1 : 0, transition: 'opacity .3s ease' },
+            markerStyle: { flex: '0 0 auto', width: '42px', height: '42px', borderRadius: '12px', background: soft, color: ac, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Space Grotesk',sans-serif", fontWeight: 600, fontSize: '14px' },
+            badgeStyle: { flex: '0 0 auto', fontFamily: "'Figtree',sans-serif", fontSize: '10px', fontWeight: 700, letterSpacing: '.09em', color: ac, background: soft, padding: '3px 7px', borderRadius: '6px' },
+            chevStyle: { display: 'block', width: '8px', height: '8px', borderRight: '2px solid var(--chev-arrow)', borderBottom: '2px solid var(--chev-arrow)', transform: open ? 'translateY(2px) rotate(-135deg)' : 'translateY(-1px) rotate(45deg)', transition: 'transform .3s ease' },
+            wrapStyle: open ? { maxHeight: 'none', overflow: 'visible' } : { maxHeight: '0px', overflow: 'hidden' },
+            benefitStyle: { display: 'flex', gap: '9px', alignItems: 'flex-start', background: soft, borderRadius: '12px', padding: '11px 13px', fontSize: '13.5px', lineHeight: 1.5, color: 'var(--benefit-ink)', margin: '0 0 13px' },
+            benefitMarkStyle: { color: ac, fontWeight: 700, flex: '0 0 auto' },
+            tagStyle: { fontFamily: "'Space Grotesk',ui-monospace,monospace", fontSize: '11.5px', fontWeight: 500, color: ac, background: soft, border: '1px solid ' + ac + '22', padding: '4px 9px', borderRadius: '8px' }
+          };
+        })
+      };
+    });
+
+    return {
+      setDE: () => this.setState({ lang: 'de' }),
+      setEN: () => this.setState({ lang: 'en' }),
+      deBtnStyle: lang === 'de' ? tabOn : tabOff,
+      enBtnStyle: lang === 'en' ? tabOn : tabOff,
+      toggleTheme: () => this.toggleTheme(),
+      themeAttr: isDark ? 'dark' : 'light',
+      themeIcon: isDark ? '☀️' : '🌙',
+      themeTitle: isDark ? (lang === 'de' ? 'Heller Modus' : 'Light mode') : (lang === 'de' ? 'Dunkler Modus' : 'Dark mode'),
+      onHeroMove: (e) => this.onHeroMove(e),
+      onHeroLeave: (e) => this.onHeroLeave(e),
+      ui: { period: tr(D.ui.period), eyebrow: tr(D.ui.eyebrow), headPre: tr(D.ui.headPre), headKey: D.ui.headKey, subhead: tr(D.ui.subhead), featuresLabel: tr(D.ui.featuresLabel) },
+      intro: tr(D.intro),
+      greetName: D.greetName,
+      greetSub: tr(D.greetSub),
+      showStats: this.props.showStats !== false,
+      stats: D.stats.map(s => ({ n: s.n, label: tr(s.label) })),
+      toggleAll: () => this.toggleAll(),
+      toggleAllLabel: allOpen ? (lang === 'de' ? 'Alles einklappen' : 'Collapse all') : (lang === 'de' ? 'Alles ausklappen' : 'Expand all'),
+      cats: cats,
+      footerNote: tr(D.footer.note),
+      footerMeta: 'TRASER · From Aptean — © 2026'
+    };
+  }
+}
+</script>
+</body>
+</html>
